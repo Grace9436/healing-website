@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 日记 | 智愈心坊</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <script defer src="../assets/js/data.js"></script>
+    <script defer src="../assets/js/app.js"></script>
+</head>
+<body data-page="diary">
+    <div class="page-shell">
+        <div data-site-header></div>
+        <main>
+            <section class="page-hero">
+                <div class="container">
+                    <div class="page-hero-card fade-up">
+                        <div>
+                            <span class="eyebrow">私人情绪花园</span>
+                            <h1 class="page-title">AI 日记</h1>
+                            <p class="page-copy">每篇日记都像一颗种子。心情、标签、压力值与文字会一起留在你的花园里，形成可回看的情绪天气。</p>
+                        </div>
+                        <div class="kpi-card">
+                            <strong>输出结果</strong>
+                            <p class="card-copy">今日情绪状态、情绪变化趋势、自我调节建议与 AI 摘要反馈。</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="container">
+                    <div class="diary-layout">
+                        <aside class="two-col-layout" style="grid-template-columns:1fr; gap:18px;">
+                            <form class="panel fade-up" data-diary-form>
+                                <h2 class="panel-title">心情选择</h2>
+                                <div class="mood-row" data-mood-row></div>
+                                <h2 class="panel-title" style="margin-top:18px;">情绪标签</h2>
+                                <div class="tags" data-tag-row></div>
+                                <h2 class="panel-title" style="margin-top:18px;">压力值</h2>
+                                <div class="progress-row">
+                                    <input type="range" min="1" max="10" value="5" data-stress-range>
+                                    <strong data-stress-output>5</strong>
+                                </div>
+                                <h2 class="panel-title" style="margin-top:18px;">日记输入</h2>
+                                <textarea class="textarea" data-diary-note placeholder="把今天最想留住的一句情绪写下来。"></textarea>
+                                <button class="btn btn-primary" type="submit" style="margin-top:16px;">种下情绪种子</button>
+                            </form>
+                            <div class="crisis-banner" data-crisis-banner>
+                                当前记录中出现了高风险表达。请尽快转向求助中心、校内支持或现实中的可信赖对象。
+                            </div>
+                        </aside>
+
+                        <section class="two-col-layout" style="grid-template-columns:1fr; gap:18px;">
+                            <div class="panel fade-up">
+                                <h2 class="panel-title">情绪趋势图</h2>
+                                <div class="chart" data-chart></div>
+                            </div>
+                            <div class="panel fade-up">
+                                <h2 class="panel-title">AI 摘要反馈</h2>
+                                <p class="panel-copy" data-ai-summary></p>
+                            </div>
+                            <div class="panel fade-up">
+                                <h2 class="panel-title">疗愈旅程</h2>
+                                <div data-growth-state></div>
+                            </div>
+                            <div class="two-col-layout" style="grid-template-columns:1fr; gap:14px;" data-entry-list></div>
+                        </section>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="container" data-next-steps></div>
+            </section>
+        </main>
+        <div data-site-footer></div>
+        <div data-floating-actions></div>
+    </div>
+</body>
+</html>

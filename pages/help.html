@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>求助中心 | 智愈心坊</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <script defer src="../assets/js/data.js"></script>
+    <script defer src="../assets/js/app.js"></script>
+</head>
+<body data-page="help">
+    <div class="page-shell">
+        <div data-site-header></div>
+        <main>
+            <section class="page-hero">
+                <div class="container">
+                    <div class="page-hero-card fade-up">
+                        <div>
+                            <span class="eyebrow">先把求助放到前面</span>
+                            <h1 class="page-title">求助中心</h1>
+                            <p class="page-copy">当你已经很难独自撑住时，这里应该比一切功能和内容都更容易找到。求助不是软弱，而是一种勇敢的自我负责。</p>
+                        </div>
+                        <div class="kpi-card">
+                            <strong>适用情况</strong>
+                            <p class="card-copy">明显绝望感、自伤想法、持续失眠、无法维持基本生活，或你担心自己独处时的安全。</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="container">
+                    <div class="help-layout">
+                        <aside class="two-col-layout" style="grid-template-columns:1fr; gap:18px;">
+                            <div class="panel fade-up">
+                                <h2 class="panel-title">优先行动建议</h2>
+                                <div class="step-list">
+                                    <div class="soft-card section-item"><span>联系现实中的可信赖对象，不要独自扛着。</span></div>
+                                    <div class="soft-card section-item"><span>必要时直接拨打热线或联系学校心理中心。</span></div>
+                                    <div class="soft-card section-item"><span>若已涉及现实安全风险，请优先寻求线下紧急帮助。</span></div>
+                                </div>
+                            </div>
+                        </aside>
+                        <section class="two-col-layout" style="grid-template-columns:1fr; gap:18px;">
+                            <div class="content-list" style="grid-template-columns:1fr;" data-hotline-list></div>
+                            <div class="panel fade-up">
+                                <h2 class="panel-title">常见问题</h2>
+                                <div class="step-list" data-faq-list></div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="container" data-next-steps></div>
+            </section>
+        </main>
+        <div data-site-footer></div>
+        <div data-floating-actions></div>
+    </div>
+</body>
+</html>

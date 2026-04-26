@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能心理助手 | 智愈心坊</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <script defer src="../assets/js/data.js"></script>
+    <script defer src="../assets/js/app.js"></script>
+</head>
+<body data-page="companion">
+    <div class="page-shell">
+        <div data-site-header></div>
+        <main>
+            <section class="page-hero">
+                <div class="container">
+                    <div class="page-hero-card fade-up">
+                        <div>
+                            <span class="eyebrow">深夜的暖光灯</span>
+                            <h1 class="page-title">智能心理助手</h1>
+                            <p class="page-copy">一个会呼吸的小光点，一段柔软的云朵对话框。无论多晚，这里总有一束光为你亮着。</p>
+                        </div>
+                        <div class="kpi-card">
+                            <strong>页面功能</strong>
+                            <p class="card-copy">24 小时陪伴、快捷问题按钮、情绪疏导、内容推荐和危机提示引导。</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="container">
+                    <div class="chat-layout">
+                        <aside class="two-col-layout" style="grid-template-columns:1fr; gap:18px;">
+                            <div class="panel fade-up">
+                                <h2 class="panel-title">选择陪伴语气</h2>
+                                <div class="role-row" data-role-row></div>
+                            </div>
+                            <div class="panel fade-up">
+                                <h2 class="panel-title">快捷问题</h2>
+                                <div class="preset-list" data-preset-row></div>
+                            </div>
+                            <div class="panel fade-up">
+                                <h2 class="panel-title">当前状态</h2>
+                                <select class="select" data-chat-scenario></select>
+                            </div>
+                        </aside>
+
+                        <section class="chat-shell fade-up">
+                            <div class="crisis-banner" data-crisis-banner>
+                                你输入的内容包含高风险表达。请优先使用求助中心、校内老师或热线资源，而不是继续独自承受。
+                            </div>
+                            <div class="chat-messages" data-chat-messages></div>
+                            <form data-chat-form>
+                                <textarea class="textarea" data-chat-input placeholder="说一句你现在最想说、但不敢轻易说出口的话。"></textarea>
+                                <div class="inline-actions" style="margin-top:14px;">
+                                    <button class="btn btn-primary" type="submit">发送给小悠</button>
+                                    <a class="btn btn-soft" href="../pages/help.html">立即求助</a>
+                                </div>
+                            </form>
+                        </section>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="container" data-next-steps></div>
+            </section>
+        </main>
+        <div data-site-footer></div>
+        <div data-floating-actions></div>
+    </div>
+</body>
+</html>

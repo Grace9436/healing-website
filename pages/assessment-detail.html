@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>测评详情 | 智愈心坊</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <script defer src="../assets/js/data.js"></script>
+    <script defer src="../assets/js/assessment-bank.js"></script>
+    <script defer src="../assets/js/app.js"></script>
+</head>
+<body data-page="assessment" data-assessment-detail="true">
+    <div class="page-shell">
+        <div data-site-header></div>
+        <main>
+            <section class="page-hero">
+                <div class="container">
+                    <div class="page-hero-card fade-up assessment-detail-hero">
+                        <div>
+                            <span class="eyebrow">心灵实验室</span>
+                            <h1 class="page-title" data-assessment-title>专业心理测评</h1>
+                            <p class="page-copy" data-assessment-intro>请从心理测评列表进入具体题库。</p>
+                        </div>
+                        <div class="kpi-card" data-assessment-summary-card>
+                            <strong>测评说明</strong>
+                            <p class="card-copy">本页用于展示完整题库、作答流程和非诊断性结果建议。</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="container">
+                    <div class="content-grid assessment-top-grid">
+                        <div class="panel fade-up">
+                            <h2 class="panel-title">维度进度</h2>
+                            <div class="assessment-step-grid" data-assessment-steps></div>
+                            <div class="progress-shell">
+                                <div class="progress-bar"><span data-assessment-progress-bar></span></div>
+                                <div class="progress-row">
+                                    <span data-assessment-progress-text>0 / 50 已完成</span>
+                                    <span>每次 10 题，全部完成后生成结果</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="soft-card fade-up assessment-note-card">
+                            <span class="eyebrow">科学依据</span>
+                            <div data-assessment-references></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="container">
+                    <div class="assessment-shell fade-up">
+                        <div class="assessment-question-head">
+                            <div>
+                                <span class="eyebrow" data-assessment-section-index>第 1 组</span>
+                                <h2 class="panel-title" data-assessment-section-title>请先选择测评</h2>
+                                <p class="panel-copy" data-assessment-section-copy>每道题都使用统一的 5 点量表。</p>
+                            </div>
+                            <a class="btn btn-soft" href="./assessment.html">返回测评列表</a>
+                        </div>
+                        <div class="question-list" data-assessment-questions></div>
+                        <p class="assessment-error" data-assessment-error hidden>请先完成当前 10 道题，再继续下一组。</p>
+                        <div class="assessment-nav">
+                            <button class="btn btn-soft" type="button" data-assessment-prev>上一组</button>
+                            <button class="btn btn-primary" type="button" data-assessment-next>下一组</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" data-assessment-result-section hidden>
+                <div class="container">
+                    <div class="assessment-result-grid">
+                        <div class="detail-card fade-up" data-assessment-result-main></div>
+                        <div class="detail-card fade-up" data-assessment-result-side></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="container" data-next-steps></div>
+            </section>
+        </main>
+        <div data-site-footer></div>
+        <div data-floating-actions></div>
+    </div>
+</body>
+</html>

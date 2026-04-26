@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>心理测评 | 智愈心坊</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <script defer src="../assets/js/data.js"></script>
+    <script defer src="../assets/js/assessment-bank.js"></script>
+    <script defer src="../assets/js/app.js"></script>
+</head>
+<body data-page="assessment">
+    <div class="page-shell">
+        <div data-site-header></div>
+        <main>
+            <section class="page-hero">
+                <div class="container">
+                    <div class="page-hero-card fade-up">
+                        <div>
+                            <span class="eyebrow">心灵实验室</span>
+                            <h1 class="page-title">专业心理测评</h1>
+                            <p class="page-copy">帮助用户了解自己，识别情绪、关系与压力状态。每个测评现已提供约 50 道题、5 个维度和结果建议，作答方式保留柔和的分组体验。</p>
+                        </div>
+                        <div class="kpi-card">
+                            <strong>测评结构</strong>
+                            <p class="card-copy">统一采用 5 点量表、维度分组、反向计分和非诊断说明。每张卡片可进入独立题库页面继续作答。</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="container">
+                    <div class="content-grid">
+                        <div class="panel fade-up">
+                            <h2 class="panel-title">分类筛选</h2>
+                            <div class="chip-row" data-assessment-filters></div>
+                        </div>
+                        <div data-assessment-demo-result class="fade-up"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="container">
+                    <div class="content-list" data-assessment-grid></div>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="container" data-next-steps></div>
+            </section>
+        </main>
+        <div data-site-footer></div>
+        <div data-floating-actions></div>
+    </div>
+</body>
+</html>
