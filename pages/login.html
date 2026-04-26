@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录 | 智愈心坊</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <script defer src="../assets/js/data.js"></script>
+    <script defer src="../assets/js/app.js"></script>
+</head>
+<body data-page="login">
+    <div class="page-shell">
+        <div data-site-header></div>
+        <main class="auth-page">
+            <div class="auth-background">
+                <span class="auth-glow auth-glow-peach"></span>
+                <span class="auth-glow auth-glow-blue"></span>
+                <span class="auth-glow auth-glow-lilac"></span>
+                <span class="auth-cloud auth-cloud-one"></span>
+                <span class="auth-cloud auth-cloud-two"></span>
+                <span class="auth-star auth-star-one">✦</span>
+                <span class="auth-star auth-star-two">✦</span>
+                <span class="auth-star auth-star-three">✦</span>
+            </div>
+
+            <section class="auth-stage">
+                <div class="container">
+                    <div class="auth-shell fade-up">
+                        <section class="auth-showcase">
+                            <div class="auth-brandline">
+                                <div class="auth-logo">
+                                    <span class="auth-logo-core">心</span>
+                                    <span class="auth-logo-leaf auth-logo-leaf-left"></span>
+                                    <span class="auth-logo-leaf auth-logo-leaf-right"></span>
+                                </div>
+                                <div>
+                                    <div class="eyebrow">智愈心坊</div>
+                                    <h1 class="auth-title">欢迎回来，今天也要好好照顾自己</h1>
+                                    <p class="auth-copy">
+                                        把今天的疲惫、委屈和没说出口的话先轻轻放下。
+                                        登录之后，继续回到属于你的疗愈空间。
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="auth-illustration">
+                                <div class="illustration-sky"></div>
+                                <div class="illustration-book"></div>
+                                <div class="illustration-diary"></div>
+                                <div class="illustration-headphones"></div>
+                                <div class="illustration-meditation">
+                                    <span class="meditation-head"></span>
+                                    <span class="meditation-body"></span>
+                                    <span class="meditation-aura"></span>
+                                </div>
+                                <div class="illustration-float card-float-one">书本</div>
+                                <div class="illustration-float card-float-two">日记本</div>
+                                <div class="illustration-float card-float-three">耳机</div>
+                            </div>
+
+                            <div class="auth-promise-list">
+                                <div class="auth-promise">
+                                    <span class="promise-dot"></span>
+                                    <span>柔和的颜色和留白，让登录也像回到一个安心角落。</span>
+                                </div>
+                                <div class="auth-promise">
+                                    <span class="promise-dot"></span>
+                                    <span>登录后会继续回到你原本想看的测评、音频、课程或日记页面。</span>
+                                </div>
+                                <div class="auth-promise">
+                                    <span class="promise-dot"></span>
+                                    <span>这是一个给大学生使用的心理陪伴入口，不是冰冷的系统面板。</span>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="auth-card">
+                            <div class="auth-card-top">
+                                <span class="eyebrow">登录入口</span>
+                                <h2 class="auth-card-title">回到你的疗愈空间</h2>
+                                <p class="auth-card-copy">使用已注册的邮箱和密码继续进入智愈心坊。</p>
+                            </div>
+
+                            <div class="auth-message" data-auth-message hidden></div>
+
+                            <form class="auth-form" data-login-form>
+                                <div class="field-group">
+                                    <label class="field-label" for="login-account">手机号 / 邮箱</label>
+                                    <input class="input input-soft" id="login-account" name="email" type="text" placeholder="请输入常用邮箱或手机号" autocomplete="username" required>
+                                </div>
+
+                                <div class="field-group">
+                                    <label class="field-label" for="login-password">密码</label>
+                                    <input class="input input-soft" id="login-password" name="password" type="password" placeholder="请输入密码" autocomplete="current-password" required>
+                                </div>
+
+                                <div class="auth-inline-row">
+                                    <label class="remember-check">
+                                        <input type="checkbox" name="rememberMe" value="true">
+                                        <span>记住我</span>
+                                    </label>
+                                    <button class="text-link" type="button" data-forgot-password>忘记密码？</button>
+                                </div>
+
+                                <button class="btn btn-primary auth-submit auth-submit-main" type="submit">登录</button>
+                            </form>
+
+                            <div class="auth-switch">
+                                <span>还没有账号？</span>
+                                <a href="./register.html" data-auth-nav="register">前往注册</a>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <div data-site-footer></div>
+        <div data-floating-actions></div>
+    </div>
+</body>
+</html>

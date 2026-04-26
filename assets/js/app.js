@@ -7,12 +7,114 @@
     const assessmentBank = window.AssessmentBank || { optionLabels: [], tests: {} };
     const sceneContentBank = window.SceneContentBank || null;
     const isAssessmentDetail = document.body.hasAttribute("data-assessment-detail");
+    const authPages = ["login", "register", "auth"];
+    const homePath = "/index.html";
+    const loginPath = "/pages/login.html";
+    const registerPath = "/pages/register.html";
+    let authState = {
+        checked: false,
+        authenticated: false,
+        user: null
+    };
 
     function withBase(href) {
         if (/^(https?:|#)/.test(href)) {
             return href;
         }
         return `${basePath}/${href}`.replace("/./", "/");
+    }
+
+    function currentRequestPath() {
+        const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+        return current === "/" ? homePath : current;
+    }
+
+    function loginPageHref(redirectPath = currentRequestPath()) {
+        return `${loginPath}?redirect=${encodeURIComponent(redirectPath)}`;
+    }
+
+    function registerPageHref(redirectPath = currentRequestPath()) {
+        return `${registerPath}?redirect=${encodeURIComponent(redirectPath)}`;
+    }
+
+    function resolvePostAuthTarget() {
+        const redirect = new URLSearchParams(window.location.search).get("redirect");
+        if (!redirect) {
+            return homePath;
+        }
+        return redirect.startsWith("/") ? redirect : `/${redirect.replace(/^\/+/, "")}`;
+    }
+
+    function userLabel() {
+        if (!authState.user) {
+            return "个人中心";
+        }
+        if (authState.user.nickname) {
+            return authState.user.nickname;
+        }
+        if (!authState.user.email) {
+            return "个人中心";
+        }
+        return authState.user.email.split("@")[0] || authState.user.email;
+    }
+
+    async function requestJson(url, options = {}) {
+        const response = await fetch(url, {
+            credentials: "same-origin",
+            headers: {
+                "Content-Type": "application/json",
+                ...(options.headers || {})
+            },
+            ...options
+        });
+        const payload = await response.json().catch(() => ({}));
+        if (!response.ok) {
+            throw new Error(payload.message || "请求失败，请稍后重试。");
+        }
+        return payload;
+    }
+
+    async function fetchSessionState() {
+        try {
+            const payload = await requestJson("/api/auth/session", { method: "GET" });
+            authState = {
+                checked: true,
+                authenticated: Boolean(payload.authenticated),
+                user: payload.user || null
+            };
+        } catch (error) {
+            authState = {
+                checked: true,
+                authenticated: false,
+                user: null
+            };
+        }
+        return authState;
+    }
+
+    async function guardAuth() {
+        await fetchSessionState();
+        if (authPages.includes(currentPage)) {
+            if (authState.authenticated) {
+                window.location.replace(resolvePostAuthTarget());
+                return false;
+            }
+            return true;
+        }
+        if (!authState.authenticated) {
+            window.location.replace(loginPageHref());
+            return false;
+        }
+        return true;
+    }
+
+    async function logoutAndRedirect() {
+        try {
+            await requestJson("/api/auth/logout", { method: "POST" });
+        } catch (error) {
+            // Ignore and force redirect to auth page.
+        }
+        window.location.replace(loginPath);
     }
 
     function readStore(key, fallback) {
@@ -103,6 +205,25 @@
         }).join("");
 
         const utilityLinks = app.utilityLinks.map((item) => `<a href="${withBase(item.href)}">${item.label}</a>`).join("");
+        const helpAction = authState.authenticated
+            ? `<a class="btn btn-soft" href="${withBase("pages/help.html")}">求助中心</a>`
+            : "";
+        const authAction = authState.authenticated
+            ? `
+                <div class="user-entry">
+                    <span class="user-pill">${userLabel()}</span>
+                    <button class="btn btn-soft btn-compact" type="button" data-logout-trigger>退出登录</button>
+                </div>
+            `
+            : `<a class="btn btn-soft" href="${loginPageHref()}">登录</a>`;
+        const mobileAuthAction = authState.authenticated
+            ? `
+                <div class="mobile-auth">
+                    <span class="user-pill">${userLabel()}</span>
+                    <button class="btn btn-soft btn-compact" type="button" data-logout-trigger>退出登录</button>
+                </div>
+            `
+            : `<a class="btn btn-soft" href="${loginPageHref()}">登录</a>`;
 
         mount.innerHTML = `
             <header class="site-header">
@@ -117,7 +238,8 @@
                         </a>
                         <nav class="nav-links" aria-label="主导航">${navLinks}</nav>
                         <div class="nav-actions">
-                            <a class="btn btn-soft" href="${withBase("pages/help.html")}">求助中心</a>
+                            ${helpAction}
+                            ${authAction}
                             <button class="menu-toggle" type="button" aria-label="打开菜单" data-menu-toggle>
                                 <span></span><span></span><span></span>
                             </button>
@@ -125,6 +247,7 @@
                     </div>
                     <div class="mobile-panel" data-mobile-panel>
                         <div class="mobile-links">${navLinks}${utilityLinks}</div>
+                        <div class="mobile-actions">${mobileAuthAction}</div>
                     </div>
                 </div>
             </header>
@@ -133,6 +256,9 @@
         const toggle = mount.querySelector("[data-menu-toggle]");
         const panel = mount.querySelector("[data-mobile-panel]");
         toggle.addEventListener("click", () => panel.classList.toggle("is-open"));
+        mount.querySelectorAll("[data-logout-trigger]").forEach((button) => {
+            button.addEventListener("click", logoutAndRedirect);
+        });
     }
 
     function renderFooter() {
@@ -177,7 +303,7 @@
 
     function renderFloatingActions() {
         const mount = document.querySelector("[data-floating-actions]");
-        if (!mount) {
+        if (!mount || authPages.includes(currentPage)) {
             return;
         }
         mount.innerHTML = `
@@ -376,7 +502,9 @@
         const form = document.querySelector("[data-chat-form]");
         const input = document.querySelector("[data-chat-input]");
         const crisis = document.querySelector("[data-crisis-banner]");
+        const submitButton = form ? form.querySelector('button[type="submit"]') : null;
         let currentRole = readStore(app.storageKeys.chatRole, "gentle");
+        const history = [];
 
         const welcomeMap = {
             gentle: "我是小悠。这里像一盏深夜的暖光灯，不催你快点好起来，只先陪你把情绪放下来。",
@@ -384,13 +512,20 @@
             spark: "我是小悠。先别要求自己一下子翻盘，我们先把今天最小的一步找出来。"
         };
 
-        function appendMessage(kind, text) {
+        function appendMessage(kind, text, options = {}) {
             const avatar = kind === "user" ? "你" : app.roles.find((item) => item.id === currentRole).avatar;
             const node = document.createElement("div");
-            node.className = `message${kind === "user" ? " is-user" : ""}`;
+            node.className = `message${kind === "user" ? " is-user" : ""}${options.loading ? " is-loading" : ""}`;
             node.innerHTML = `<div class="avatar">${avatar}</div><div class="bubble">${text}</div>`;
             messages.appendChild(node);
             messages.scrollTop = messages.scrollHeight;
+            if (!options.skipHistory) {
+                history.push({ role: kind === "user" ? "user" : "assistant", text });
+                if (history.length > 10) {
+                    history.splice(0, history.length - 10);
+                }
+            }
+            return node;
         }
 
         function assistantReply(text) {
@@ -402,6 +537,62 @@
                 return `我们先分两层看：一层是事实，一层是你脑子里放大的担心。关于“${text.slice(0, 16)}”，哪一层更让你喘不过气？`;
             }
             return `你不是非得马上变得很强。关于${scenario}，今天只做一件 10 分钟能完成的小事，完成后就算往前一步。`;
+        }
+
+        async function fetchAssistantReply(text) {
+            const scenarioLabel = select.value ? select.options[select.selectedIndex].text : "";
+            try {
+                const payload = await requestJson("/api/assistant/chat", {
+                    method: "POST",
+                    body: JSON.stringify({
+                        message: text,
+                        roleTone: currentRole,
+                        scenarioLabel,
+                        history
+                    })
+                });
+                return {
+                    text: payload.reply || assistantReply(text),
+                    crisis: Boolean(payload.crisis)
+                };
+            } catch (error) {
+                const normalizedError = `${error.message || ""}`.toLowerCase();
+                if (normalizedError.includes("api key") || normalizedError.includes("unauthorized") || normalizedError.includes("401") || normalizedError.includes("未经授权")) {
+                    return {
+                        text: "当前 Kimi 对话服务还没有真正接通。请先检查 Kimi API key 是否有效，接通后我就能用真实模型继续陪你聊。",
+                        crisis: false,
+                        fallbackError: error.message
+                    };
+                }
+                return {
+                    text: assistantReply(text),
+                    crisis: false,
+                    fallbackError: error.message
+                };
+            }
+        }
+
+        async function sendToAssistant(text) {
+            const isCrisis = detectCrisis(text);
+            crisis.classList.toggle("is-visible", isCrisis);
+            if (submitButton) {
+                submitButton.disabled = true;
+            }
+
+            const loadingNode = appendMessage("ai", "小悠正在整理回应…", { loading: true, skipHistory: true });
+            const result = await fetchAssistantReply(text);
+            loadingNode.querySelector(".bubble").textContent = result.text;
+            loadingNode.classList.remove("is-loading");
+
+            history.push({ role: "assistant", text: result.text });
+            if (history.length > 10) {
+                history.splice(0, history.length - 10);
+            }
+
+            crisis.classList.toggle("is-visible", isCrisis || result.crisis);
+            if (submitButton) {
+                submitButton.disabled = false;
+            }
         }
 
         function renderRoles() {
@@ -426,24 +617,22 @@
 
         presetRow.innerHTML = app.chatPresets.map((item) => `<button class="preset-chip" type="button" data-preset="${item.id}">${item.topic}</button>`).join("");
         presetRow.querySelectorAll("[data-preset]").forEach((button) => {
-            button.addEventListener("click", () => {
+            button.addEventListener("click", async () => {
                 const preset = app.chatPresets.find((item) => item.id === button.dataset.preset);
                 appendMessage("user", preset.userPrompt);
-                appendMessage("ai", preset.assistantReply);
-                crisis.classList.toggle("is-visible", detectCrisis(preset.userPrompt));
+                await sendToAssistant(preset.userPrompt);
             });
         });
 
-        form.addEventListener("submit", (event) => {
+        form.addEventListener("submit", async (event) => {
             event.preventDefault();
             const text = input.value.trim();
             if (!text) {
                 return;
             }
             appendMessage("user", text);
-            appendMessage("ai", assistantReply(text));
-            crisis.classList.toggle("is-visible", detectCrisis(text));
             input.value = "";
+            await sendToAssistant(text);
         });
     }
 
@@ -1307,6 +1496,147 @@
         renderGrid();
     }
 
+    function initAuth() {
+        const loginForm = document.querySelector("[data-login-form]");
+        const registerForm = document.querySelector("[data-register-form]");
+        const message = document.querySelector("[data-auth-message]");
+        const sendCodeButton = document.querySelector("[data-send-code]");
+        const forgotPasswordButton = document.querySelector("[data-forgot-password]");
+        const authNavLinks = document.querySelectorAll("[data-auth-nav]");
+
+        if (!message || (!loginForm && !registerForm)) {
+            return;
+        }
+
+        function normalizeAccount(value) {
+            return `${value || ""}`.trim();
+        }
+
+        function isPhone(value) {
+            return /^1\d{10}$/.test(value);
+        }
+
+        function setMessage(text, type = "info") {
+            if (!text) {
+                message.hidden = true;
+                message.textContent = "";
+                message.className = "auth-message";
+                return;
+            }
+            message.hidden = false;
+            message.textContent = text;
+            message.className = `auth-message is-${type}`;
+        }
+
+        authNavLinks.forEach((link) => {
+            const target = link.dataset.authNav;
+            if (target === "login") {
+                link.href = loginPageHref(resolvePostAuthTarget());
+            }
+            if (target === "register") {
+                link.href = registerPageHref(resolvePostAuthTarget());
+            }
+        });
+
+        if (forgotPasswordButton) {
+            forgotPasswordButton.addEventListener("click", () => {
+                setMessage("找回密码功能将在后续版本开放，当前请使用已注册邮箱和密码登录。", "info");
+            });
+        }
+
+        if (sendCodeButton && registerForm) {
+            sendCodeButton.addEventListener("click", async () => {
+                const emailInput = registerForm.querySelector('input[name="email"]');
+                const email = normalizeAccount(emailInput.value);
+                if (!email) {
+                    setMessage("请先输入邮箱，再发送验证码。", "error");
+                    return;
+                }
+                if (isPhone(email)) {
+                    setMessage("手机号验证码入口已预留，当前演示版请先使用邮箱注册。", "info");
+                    return;
+                }
+                sendCodeButton.disabled = true;
+                setMessage("正在发送验证码，请稍候…", "info");
+                try {
+                    const payload = await requestJson("/api/auth/send-code", {
+                        method: "POST",
+                        body: JSON.stringify({ email })
+                    });
+                    setMessage(payload.message || "验证码已发送，请查看服务端日志。", "success");
+                } catch (error) {
+                    setMessage(error.message, "error");
+                } finally {
+                    sendCodeButton.disabled = false;
+                }
+            });
+        }
+
+        if (loginForm) {
+            loginForm.addEventListener("submit", async (event) => {
+                event.preventDefault();
+                const formData = new FormData(loginForm);
+                const submitButton = loginForm.querySelector('button[type="submit"]');
+                const account = normalizeAccount(formData.get("email"));
+                if (isPhone(account)) {
+                    setMessage("当前演示版请先使用邮箱登录，手机号登录将后续接入。", "info");
+                    return;
+                }
+                submitButton.disabled = true;
+                setMessage("正在登录，请稍候…", "info");
+                try {
+                    const payload = await requestJson("/api/auth/login", {
+                        method: "POST",
+                        body: JSON.stringify({
+                            email: account,
+                            password: formData.get("password"),
+                            rememberMe: formData.get("rememberMe") === "true"
+                        })
+                    });
+                    setMessage(payload.message || "登录成功，正在跳转…", "success");
+                    window.location.replace(resolvePostAuthTarget());
+                } catch (error) {
+                    setMessage(error.message, "error");
+                } finally {
+                    submitButton.disabled = false;
+                }
+            });
+        }
+
+        if (registerForm) {
+            registerForm.addEventListener("submit", async (event) => {
+                event.preventDefault();
+                const formData = new FormData(registerForm);
+                const submitButton = registerForm.querySelector('button[type="submit"]');
+                const account = normalizeAccount(formData.get("email"));
+                if (isPhone(account)) {
+                    setMessage("手机号注册入口已预留，当前演示版请先使用邮箱完成注册。", "info");
+                    return;
+                }
+                submitButton.disabled = true;
+                setMessage("正在创建账号，请稍候…", "info");
+                try {
+                    const payload = await requestJson("/api/auth/register", {
+                        method: "POST",
+                        body: JSON.stringify({
+                            nickname: formData.get("nickname"),
+                            email: account,
+                            password: formData.get("password"),
+                            confirmPassword: formData.get("confirmPassword"),
+                            code: formData.get("code")
+                        })
+                    });
+                    setMessage(payload.message || "注册成功，正在跳转…", "success");
+                    window.location.replace(resolvePostAuthTarget());
+                } catch (error) {
+                    setMessage(error.message, "error");
+                } finally {
+                    submitButton.disabled = false;
+                }
+            });
+        }
+    }
+
     function initVip() {
         const perks = document.querySelector("[data-vip-perks]");
         if (!perks) {
@@ -1454,26 +1784,36 @@
         });
     }
 
-    renderHeader();
-    renderFooter();
-    renderFloatingActions();
-    renderNextSteps();
+    async function bootstrap() {
+        const canContinue = await guardAuth();
+        if (!canContinue) {
+            return;
+        }
 
-    if (currentPage === "home") initHome();
-    if (currentPage === "companion") initCompanion();
-    if (currentPage === "diary") initDiary();
-    if (currentPage === "meditation") initMeditation();
-    if (currentPage === "assessment" && isAssessmentDetail) initAssessmentDetail();
-    if (currentPage === "assessment" && !isAssessmentDetail) initAssessment();
-    if (currentPage === "articles") initArticles();
-    if (currentPage === "courses") initCourses();
-    if (currentPage === "vip") initVip();
-    if (currentPage === "contact") initContact();
-    if (currentPage === "scenes") initScenes();
-    if (currentPage === "campus") initCampus();
-    if (currentPage === "consulting") initConsulting();
-    if (currentPage === "help") initHelp();
-    if (scenePage) initSceneSite();
+        renderHeader();
+        renderFooter();
+        renderFloatingActions();
+        renderNextSteps();
 
-    initReveal();
+        if (authPages.includes(currentPage)) initAuth();
+        if (currentPage === "home") initHome();
+        if (currentPage === "companion") initCompanion();
+        if (currentPage === "diary") initDiary();
+        if (currentPage === "meditation") initMeditation();
+        if (currentPage === "assessment" && isAssessmentDetail) initAssessmentDetail();
+        if (currentPage === "assessment" && !isAssessmentDetail) initAssessment();
+        if (currentPage === "articles") initArticles();
+        if (currentPage === "courses") initCourses();
+        if (currentPage === "vip") initVip();
+        if (currentPage === "contact") initContact();
+        if (currentPage === "scenes") initScenes();
+        if (currentPage === "campus") initCampus();
+        if (currentPage === "consulting") initConsulting();
+        if (currentPage === "help") initHelp();
+        if (scenePage) initSceneSite();
+
+        initReveal();
+    }
+
+    bootstrap();
 })();

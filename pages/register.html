@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>注册 | 智愈心坊</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <script defer src="../assets/js/data.js"></script>
+    <script defer src="../assets/js/app.js"></script>
+</head>
+<body data-page="register">
+    <div class="page-shell">
+        <div data-site-header></div>
+        <main class="auth-page">
+            <div class="auth-background">
+                <span class="auth-glow auth-glow-peach"></span>
+                <span class="auth-glow auth-glow-blue"></span>
+                <span class="auth-glow auth-glow-lilac"></span>
+                <span class="auth-cloud auth-cloud-one"></span>
+                <span class="auth-cloud auth-cloud-two"></span>
+                <span class="auth-star auth-star-one">✦</span>
+                <span class="auth-star auth-star-two">✦</span>
+                <span class="auth-star auth-star-three">✦</span>
+            </div>
+
+            <section class="auth-stage">
+                <div class="container">
+                    <div class="auth-shell fade-up">
+                        <section class="auth-showcase">
+                            <div class="auth-brandline">
+                                <div class="auth-logo">
+                                    <span class="auth-logo-core">心</span>
+                                    <span class="auth-logo-leaf auth-logo-leaf-left"></span>
+                                    <span class="auth-logo-leaf auth-logo-leaf-right"></span>
+                                </div>
+                                <div>
+                                    <div class="eyebrow">智愈心坊</div>
+                                    <h1 class="auth-title">从这里开始，慢慢学会照顾自己</h1>
+                                    <p class="auth-copy">
+                                        注册之后，你会拥有自己的情绪记录、测评结果和疗愈路径。
+                                        这不是创建账号，更像为自己留一个可以回来休息的地方。
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="auth-illustration">
+                                <div class="illustration-sky"></div>
+                                <div class="illustration-book"></div>
+                                <div class="illustration-diary"></div>
+                                <div class="illustration-headphones"></div>
+                                <div class="illustration-meditation">
+                                    <span class="meditation-head"></span>
+                                    <span class="meditation-body"></span>
+                                    <span class="meditation-aura"></span>
+                                </div>
+                                <div class="illustration-float card-float-one">星光</div>
+                                <div class="illustration-float card-float-two">手账</div>
+                                <div class="illustration-float card-float-three">冥想</div>
+                            </div>
+
+                            <div class="auth-promise-list">
+                                <div class="auth-promise">
+                                    <span class="promise-dot"></span>
+                                    <span>昵称、日记、测评和场景记录都会慢慢沉淀成你的成长路径。</span>
+                                </div>
+                                <div class="auth-promise">
+                                    <span class="promise-dot"></span>
+                                    <span>注册流程保留温柔、简洁和充足留白，不增加额外打扰。</span>
+                                </div>
+                                <div class="auth-promise">
+                                    <span class="promise-dot"></span>
+                                    <span>适合大学生心理陪伴产品的亲近感与安心感。</span>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="auth-card">
+                            <div class="auth-card-top">
+                                <span class="eyebrow">注册入口</span>
+                                <h2 class="auth-card-title">开始你的疗愈旅程</h2>
+                                <p class="auth-card-copy">当前演示版优先支持邮箱注册，手机号入口保留为后续扩展。</p>
+                            </div>
+
+                            <div class="auth-message" data-auth-message hidden></div>
+
+                            <form class="auth-form" data-register-form>
+                                <div class="field-group">
+                                    <label class="field-label" for="register-nickname">昵称</label>
+                                    <input class="input input-soft" id="register-nickname" name="nickname" type="text" maxlength="24" placeholder="给自己取一个温柔的名字" autocomplete="nickname" required>
+                                </div>
+
+                                <div class="field-group">
+                                    <label class="field-label" for="register-email">邮箱 / 手机号</label>
+                                    <input class="input input-soft" id="register-email" name="email" type="text" placeholder="当前版本优先支持邮箱注册" autocomplete="email" required>
+                                </div>
+
+                                <div class="field-group">
+                                    <label class="field-label" for="register-password">密码</label>
+                                    <input class="input input-soft" id="register-password" name="password" type="password" placeholder="至少 6 位密码" autocomplete="new-password" required>
+                                </div>
+
+                                <div class="field-group">
+                                    <label class="field-label" for="register-confirm-password">确认密码</label>
+                                    <input class="input input-soft" id="register-confirm-password" name="confirmPassword" type="password" placeholder="再次输入密码" autocomplete="new-password" required>
+                                </div>
+
+                                <div class="field-group">
+                                    <label class="field-label" for="register-code">邮箱验证码</label>
+                                    <div class="code-row">
+                                        <input class="input input-soft" id="register-code" name="code" type="text" inputmode="numeric" maxlength="6" placeholder="输入 6 位验证码" required>
+                                        <button class="btn btn-soft code-send-btn" type="button" data-send-code>发送验证码</button>
+                                    </div>
+                                </div>
+
+                                <button class="btn btn-primary auth-submit auth-journey-btn" type="submit">开启我的疗愈之旅</button>
+                            </form>
+
+                            <div class="auth-switch">
+                                <span>已经有账号了？</span>
+                                <a href="./login.html" data-auth-nav="login">返回登录</a>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <div data-site-footer></div>
+        <div data-floating-actions></div>
+    </div>
+</body>
+</html>
